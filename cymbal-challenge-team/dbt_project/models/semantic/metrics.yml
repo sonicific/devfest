@@ -1,0 +1,144 @@
+semantic_models:
+  - name: customer_orders
+    description: "Semantic model for Cymbal Pets order-level KPIs and B2B/B2C diagnostics"
+    model: ref('fct_customer_orders')
+    defaults:
+      agg_time_dimension: order_date
+
+    entities:
+      - name: order_id
+        type: primary
+      - name: customer_id
+        type: foreign
+
+    dimensions:
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: business_channel
+        type: categorical
+      - name: order_type
+        type: categorical
+      - name: customer_segment
+        type: categorical
+      - name: promo_code
+        type: categorical
+      - name: is_promo_order
+        type: categorical
+      - name: payment_method
+        type: categorical
+
+    measures:
+      - name: total_net_revenue
+        description: "Sum of net order revenue after discounts"
+        agg: sum
+        expr: order_net_revenue
+      - name: total_orders
+        description: "Count of distinct orders"
+        agg: count
+        expr: order_id
+      - name: total_units
+        description: "Total units sold"
+        agg: sum
+        expr: total_units
+      - name: total_gross_margin
+        description: "Total gross margin in USD"
+        agg: sum
+        expr: gross_margin
+      - name: b2b_net_revenue
+        description: "Net revenue from B2B-Wholesale orders"
+        agg: sum
+        expr: CASE WHEN business_channel = 'B2B' THEN order_net_revenue ELSE 0 END
+      - name: b2c_net_revenue
+        description: "Net revenue from B2C (Online & Offline) orders"
+        agg: sum
+        expr: CASE WHEN business_channel = 'B2C' THEN order_net_revenue ELSE 0 END
+      - name: promo_orders
+        description: "Count of orders with an applied promo code"
+        agg: sum
+        expr: CASE WHEN is_promo_order THEN 1 ELSE 0 END
+
+metrics:
+  - name: net_revenue
+    description: "Total Net Revenue (USD)"
+    type: simple
+    label: "Net Revenue"
+    type_params:
+      measure: total_net_revenue
+
+  - name: order_count
+    description: "Total Number of Orders"
+    type: simple
+    label: "Total Orders"
+    type_params:
+      measure: total_orders
+
+  - name: aov
+    description: "Average Order Value = Net Revenue / Total Orders"
+    type: ratio
+    label: "Average Order Value (AOV)"
+    type_params:
+      numerator: net_revenue
+      denominator: order_count
+
+  - name: b2b_revenue_share
+    description: "Share of Net Revenue from B2B channel"
+    type: ratio
+    label: "B2B Revenue Share"
+    type_params:
+      numerator:
+        name: b2b_net_revenue_metric
+      denominator: net_revenue
+
+  - name: b2b_net_revenue_metric
+    description: "Helper metric for B2B Net Revenue"
+    type: simple
+    label: "B2B Net Revenue"
+    type_params:
+      measure: b2b_net_revenue
+
+  - name: b2c_net_revenue_metric
+    description: "Helper metric for B2C Net Revenue"
+    type: simple
+    label: "B2C Net Revenue"
+    type_params:
+      measure: b2c_net_revenue
+
+  - name: b2c_revenue_share
+    description: "Share of Net Revenue from B2C channel"
+    type: ratio
+    label: "B2C Revenue Share"
+    type_params:
+      numerator: b2c_net_revenue_metric
+      denominator: net_revenue
+
+  - name: promo_order_count
+    description: "Helper metric for promo order count"
+    type: simple
+    label: "Promo Orders"
+    type_params:
+      measure: promo_orders
+
+  - name: promo_rate
+    description: "Percentage of orders using a promo code"
+    type: ratio
+    label: "Promo Rate"
+    type_params:
+      numerator: promo_order_count
+      denominator: order_count
+
+  - name: gross_margin_total
+    description: "Total Gross Margin (USD)"
+    type: simple
+    label: "Gross Margin ($)"
+    type_params:
+      measure: total_gross_margin
+
+  - name: gross_margin_pct
+    description: "Gross Margin % = Gross Margin / Net Revenue"
+    type: ratio
+    label: "Gross Margin (%)"
+    type_params:
+      numerator: gross_margin_total
+      denominator: net_revenue

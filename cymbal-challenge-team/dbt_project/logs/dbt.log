@@ -1,0 +1,901 @@
+[0m16:40:17.259359 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024A19F429F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024A1CC9CA40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024A1E432630>]}
+
+
+============================== 16:40:17.290363 | d1ddde5c-4614-45a9-a382-606adfe1c02e ==============================
+[0m16:40:17.290363 [info ] [MainThread]: Running with dbt=1.12.7
+[0m16:40:17.291299 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'hints_enabled': 'True', 'invocation_command': 'dbt debug --profiles-dir .', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'D:\\AWS\\devfest\\cymbal-challenge-team\\dbt_project\\logs'}
+[0m16:40:17.524496 [info ] [MainThread]: dbt version: 1.12.7
+[0m16:40:17.524496 [info ] [MainThread]: python version: 3.12.10
+[0m16:40:17.524496 [info ] [MainThread]: python path: D:\AWS\devfest\.venv\Scripts\python.exe
+[0m16:40:17.525347 [info ] [MainThread]: os info: Windows-11-10.0.26300-SP0
+[0m16:40:27.327567 [info ] [MainThread]: Using profiles dir at .
+[0m16:40:27.327567 [info ] [MainThread]: Using profiles.yml file at .\profiles.yml
+[0m16:40:27.331535 [info ] [MainThread]: Using dbt_project.yml file at D:\AWS\devfest\cymbal-challenge-team\dbt_project\dbt_project.yml
+[0m16:40:27.331535 [info ] [MainThread]: adapter type: bigquery
+[0m16:40:27.331535 [info ] [MainThread]: adapter version: 1.12.4
+[0m16:40:27.438050 [info ] [MainThread]: Configuration:
+[0m16:40:27.438050 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m16:40:27.441514 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m16:40:27.441514 [info ] [MainThread]: Required dependencies:
+[0m16:40:27.442045 [debug] [MainThread]: Executing "git --help"
+[0m16:40:27.468445 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   history    EXPERIMENTAL: Rewrite history\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Set `HEAD` or the index to a known state\n   switch     Switch branches\n   tag        Create, list, delete or verify tags\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m16:40:27.468445 [debug] [MainThread]: STDERR: "b''"
+[0m16:40:27.468445 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m16:40:27.468445 [info ] [MainThread]: Connection:
+[0m16:40:27.470794 [info ] [MainThread]:   method: oauth
+[0m16:40:27.470794 [info ] [MainThread]:   database: gen-lang-client-0634138993
+[0m16:40:27.471340 [info ] [MainThread]:   execution_project: gen-lang-client-0634138993
+[0m16:40:27.471340 [info ] [MainThread]:   schema: cymbal_pets_analytics
+[0m16:40:27.471900 [info ] [MainThread]:   location: US
+[0m16:40:27.471900 [info ] [MainThread]:   priority: interactive
+[0m16:40:27.472519 [info ] [MainThread]:   maximum_bytes_billed: None
+[0m16:40:27.472519 [info ] [MainThread]:   reservation: None
+[0m16:40:27.473123 [info ] [MainThread]:   impersonate_service_account: None
+[0m16:40:27.473123 [info ] [MainThread]:   job_retry_deadline_seconds: None
+[0m16:40:27.473670 [info ] [MainThread]:   job_retries: 1
+[0m16:40:27.473670 [info ] [MainThread]:   job_creation_timeout_seconds: None
+[0m16:40:27.474182 [info ] [MainThread]:   job_execution_timeout_seconds: 300
+[0m16:40:27.474182 [info ] [MainThread]:   job_link_info_level_log: False
+[0m16:40:27.474721 [info ] [MainThread]:   timeout_seconds: 300
+[0m16:40:27.475252 [info ] [MainThread]:   client_id: None
+[0m16:40:27.475252 [info ] [MainThread]:   token_uri: None
+[0m16:40:27.475788 [info ] [MainThread]:   compute_region: None
+[0m16:40:27.475788 [info ] [MainThread]:   dataproc_cluster_name: None
+[0m16:40:27.476307 [info ] [MainThread]:   gcs_bucket: None
+[0m16:40:27.476307 [info ] [MainThread]:   dataproc_batch: None
+[0m16:40:27.476831 [info ] [MainThread]: Registered adapter: bigquery=1.12.4
+[0m16:40:27.887263 [debug] [MainThread]: Acquiring new bigquery connection 'debug'
+[0m16:40:27.887263 [debug] [MainThread]: On debug: select 1 as id
+[0m16:40:27.888256 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:40:29.918151 [debug] [MainThread]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:03c73a65-c76e-48d0-a44d-36461e80045f&page=queryresults
+[0m16:40:30.334601 [debug] [MainThread]: SQL status: OK in 0.421 seconds
+[0m16:40:32.680245 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m16:40:32.680245 [info ] [MainThread]: [32mAll checks passed![0m
+[0m16:40:32.689862 [debug] [MainThread]: Command `dbt debug` succeeded at 16:40:32.689862 after 15.57 seconds
+[0m16:40:32.690365 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m16:40:32.690365 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024A1C31F3E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024A4903C3B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024A1C5100E0>]}
+[0m16:40:32.690878 [debug] [MainThread]: Flushing usage events
+[0m16:40:33.970156 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:40:36.802428 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022EF94AD7F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022EFC1F75F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022EFC1F72F0>]}
+
+
+============================== 16:40:36.818666 | e1da3daf-abc4-4748-9b35-f8158e656bd6 ==============================
+[0m16:40:36.818666 [info ] [MainThread]: Running with dbt=1.12.7
+[0m16:40:36.818666 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'invocation_command': 'dbt parse --profiles-dir .', 'log_path': 'D:\\AWS\\devfest\\cymbal-challenge-team\\dbt_project\\logs'}
+[0m16:40:37.873879 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'e1da3daf-abc4-4748-9b35-f8158e656bd6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022EA7357170>]}
+[0m16:40:37.948057 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'e1da3daf-abc4-4748-9b35-f8158e656bd6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022EA6AEF920>]}
+[0m16:40:37.950056 [info ] [MainThread]: Registered adapter: bigquery=1.12.4
+[0m16:40:38.390450 [debug] [MainThread]: checksum: 68975b3217721db07f4f2b2258abc57fdae9a5bbb8d10842bb72d3ab534de5b3, vars: {}, profile: cymbal_pets_dbt, target: dev, version: 1.12.7
+[0m16:40:38.391449 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m16:40:38.391449 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'e1da3daf-abc4-4748-9b35-f8158e656bd6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022EA8558140>]}
+[0m16:40:41.066535 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Parsing Error
+  The semantic layer requires a time spine model with granularity DAY or smaller in the project, but none was found. Guidance on creating this model can be found on our docs site (https://docs.getdbt.com/docs/build/metricflow-time-spine).
+[0m16:40:41.067955 [debug] [MainThread]: Command `dbt parse` failed at 16:40:41.067955 after 4.34 seconds
+[0m16:40:41.068457 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022EF94AD7F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022EA8BDB620>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022EA8C2F4D0>]}
+[0m16:40:41.069230 [debug] [MainThread]: Flushing usage events
+[0m16:40:42.256088 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:41:10.291813 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A45F03D940>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A45D6A9070>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A45D46D970>]}
+
+
+============================== 16:41:10.306515 | b16a7098-ed31-4793-ada8-499305e095db ==============================
+[0m16:41:10.306515 [info ] [MainThread]: Running with dbt=1.12.7
+[0m16:41:10.306515 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'invocation_command': 'dbt debug --profiles-dir .', 'log_path': 'D:\\AWS\\devfest\\cymbal-challenge-team\\dbt_project\\logs'}
+[0m16:41:10.320363 [info ] [MainThread]: dbt version: 1.12.7
+[0m16:41:10.320363 [info ] [MainThread]: python version: 3.12.10
+[0m16:41:10.320363 [info ] [MainThread]: python path: D:\AWS\devfest\.venv\Scripts\python.exe
+[0m16:41:10.320363 [info ] [MainThread]: os info: Windows-11-10.0.26300-SP0
+[0m16:41:11.059257 [info ] [MainThread]: Using profiles dir at .
+[0m16:41:11.059257 [info ] [MainThread]: Using profiles.yml file at .\profiles.yml
+[0m16:41:11.059257 [info ] [MainThread]: Using dbt_project.yml file at D:\AWS\devfest\cymbal-challenge-team\dbt_project\dbt_project.yml
+[0m16:41:11.059257 [info ] [MainThread]: adapter type: bigquery
+[0m16:41:11.059257 [info ] [MainThread]: adapter version: 1.12.4
+[0m16:41:11.122188 [info ] [MainThread]: Configuration:
+[0m16:41:11.122188 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m16:41:11.122188 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m16:41:11.122188 [info ] [MainThread]: Required dependencies:
+[0m16:41:11.123188 [debug] [MainThread]: Executing "git --help"
+[0m16:41:11.146815 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   history    EXPERIMENTAL: Rewrite history\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Set `HEAD` or the index to a known state\n   switch     Switch branches\n   tag        Create, list, delete or verify tags\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m16:41:11.146815 [debug] [MainThread]: STDERR: "b''"
+[0m16:41:11.146815 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m16:41:11.146815 [info ] [MainThread]: Connection:
+[0m16:41:11.146815 [info ] [MainThread]:   method: oauth
+[0m16:41:11.146815 [info ] [MainThread]:   database: gen-lang-client-0634138993
+[0m16:41:11.146815 [info ] [MainThread]:   execution_project: gen-lang-client-0634138993
+[0m16:41:11.146815 [info ] [MainThread]:   schema: cymbal_pets_analytics
+[0m16:41:11.146815 [info ] [MainThread]:   location: US
+[0m16:41:11.146815 [info ] [MainThread]:   priority: interactive
+[0m16:41:11.146815 [info ] [MainThread]:   maximum_bytes_billed: None
+[0m16:41:11.146815 [info ] [MainThread]:   reservation: None
+[0m16:41:11.148819 [info ] [MainThread]:   impersonate_service_account: None
+[0m16:41:11.148819 [info ] [MainThread]:   job_retry_deadline_seconds: None
+[0m16:41:11.148819 [info ] [MainThread]:   job_retries: 1
+[0m16:41:11.148819 [info ] [MainThread]:   job_creation_timeout_seconds: None
+[0m16:41:11.148819 [info ] [MainThread]:   job_execution_timeout_seconds: 300
+[0m16:41:11.148819 [info ] [MainThread]:   job_link_info_level_log: False
+[0m16:41:11.148819 [info ] [MainThread]:   timeout_seconds: 300
+[0m16:41:11.149972 [info ] [MainThread]:   client_id: None
+[0m16:41:11.149972 [info ] [MainThread]:   token_uri: None
+[0m16:41:11.149972 [info ] [MainThread]:   compute_region: None
+[0m16:41:11.149972 [info ] [MainThread]:   dataproc_cluster_name: None
+[0m16:41:11.149972 [info ] [MainThread]:   gcs_bucket: None
+[0m16:41:11.149972 [info ] [MainThread]:   dataproc_batch: None
+[0m16:41:11.150927 [info ] [MainThread]: Registered adapter: bigquery=1.12.4
+[0m16:41:11.436559 [debug] [MainThread]: Acquiring new bigquery connection 'debug'
+[0m16:41:11.437559 [debug] [MainThread]: On debug: select 1 as id
+[0m16:41:11.437559 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:41:13.456138 [debug] [MainThread]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:2634c1ed-98f1-4532-b624-e628a7ba6e6a&page=queryresults
+[0m16:41:13.874029 [debug] [MainThread]: SQL status: OK in 0.417 seconds
+[0m16:41:14.292592 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m16:41:14.292592 [info ] [MainThread]: [32mAll checks passed![0m
+[0m16:41:14.293592 [debug] [MainThread]: Command `dbt debug` succeeded at 16:41:14.293592 after 4.08 seconds
+[0m16:41:14.293592 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m16:41:14.293592 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A45D6A9070>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A409F53F80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A40844F920>]}
+[0m16:41:14.294601 [debug] [MainThread]: Flushing usage events
+[0m16:41:15.442908 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:41:18.196853 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF93249190>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF92A7A960>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF92A79310>]}
+
+
+============================== 16:41:18.199854 | b8a3345a-9091-4608-ab56-7baad1c2a9cb ==============================
+[0m16:41:18.199854 [info ] [MainThread]: Running with dbt=1.12.7
+[0m16:41:18.200853 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'invocation_command': 'dbt parse --profiles-dir .', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'D:\\AWS\\devfest\\cymbal-challenge-team\\dbt_project\\logs'}
+[0m16:41:19.067813 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'b8a3345a-9091-4608-ab56-7baad1c2a9cb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF92B38DA0>]}
+[0m16:41:19.114686 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'b8a3345a-9091-4608-ab56-7baad1c2a9cb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CFBD356000>]}
+[0m16:41:19.114686 [info ] [MainThread]: Registered adapter: bigquery=1.12.4
+[0m16:41:19.272749 [debug] [MainThread]: checksum: 68975b3217721db07f4f2b2258abc57fdae9a5bbb8d10842bb72d3ab534de5b3, vars: {}, profile: cymbal_pets_dbt, target: dev, version: 1.12.7
+[0m16:41:19.272749 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m16:41:19.272749 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'b8a3345a-9091-4608-ab56-7baad1c2a9cb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CFBF4B13A0>]}
+[0m16:41:20.298328 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'b8a3345a-9091-4608-ab56-7baad1c2a9cb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CFBFE847A0>]}
+[0m16:41:20.298328 [info ] [MainThread]: Performance info: D:\AWS\devfest\cymbal-challenge-team\dbt_project\target\perf_info.json
+[0m16:41:20.365145 [debug] [MainThread]: Wrote artifact WritableManifest to D:\AWS\devfest\cymbal-challenge-team\dbt_project\target\manifest.json
+[0m16:41:20.365145 [debug] [MainThread]: Wrote artifact SemanticManifest to D:\AWS\devfest\cymbal-challenge-team\dbt_project\target\semantic_manifest.json
+[0m16:41:20.671122 [debug] [MainThread]: Wrote artifact OsiDocument to D:\AWS\devfest\cymbal-challenge-team\dbt_project\target\osi_document.json
+[0m16:41:20.671122 [debug] [MainThread]: Command `dbt parse` succeeded at 16:41:20.671122 after 2.56 seconds
+[0m16:41:20.671122 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF92374B60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF92A241D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF92A26BA0>]}
+[0m16:41:20.671122 [debug] [MainThread]: Flushing usage events
+[0m16:41:21.760569 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:41:24.256388 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF03E90740>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF05464170>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF033FECC0>]}
+
+
+============================== 16:41:24.256388 | d5d5922c-cffa-44bb-9570-8935c0c927a7 ==============================
+[0m16:41:24.256388 [info ] [MainThread]: Running with dbt=1.12.7
+[0m16:41:24.256388 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'invocation_command': 'dbt build --profiles-dir .', 'log_path': 'D:\\AWS\\devfest\\cymbal-challenge-team\\dbt_project\\logs'}
+[0m16:41:25.139776 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'd5d5922c-cffa-44bb-9570-8935c0c927a7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF03A09AC0>]}
+[0m16:41:25.183018 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'd5d5922c-cffa-44bb-9570-8935c0c927a7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF00FB6ED0>]}
+[0m16:41:25.184021 [info ] [MainThread]: Registered adapter: bigquery=1.12.4
+[0m16:41:25.343575 [debug] [MainThread]: checksum: 68975b3217721db07f4f2b2258abc57fdae9a5bbb8d10842bb72d3ab534de5b3, vars: {}, profile: cymbal_pets_dbt, target: dev, version: 1.12.7
+[0m16:41:25.454736 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m16:41:25.454736 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m16:41:25.454736 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m16:41:25.458488 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'd5d5922c-cffa-44bb-9570-8935c0c927a7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF0108E690>]}
+[0m16:41:25.567903 [debug] [MainThread]: Wrote artifact WritableManifest to D:\AWS\devfest\cymbal-challenge-team\dbt_project\target\manifest.json
+[0m16:41:25.567903 [debug] [MainThread]: Wrote artifact SemanticManifest to D:\AWS\devfest\cymbal-challenge-team\dbt_project\target\semantic_manifest.json
+[0m16:41:25.593369 [debug] [MainThread]: Wrote artifact OsiDocument to D:\AWS\devfest\cymbal-challenge-team\dbt_project\target\osi_document.json
+[0m16:41:25.805198 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'd5d5922c-cffa-44bb-9570-8935c0c927a7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF30240170>]}
+[0m16:41:25.805198 [info ] [MainThread]: Found 3 models, 12 data tests, 2 sources, 11 metrics, 562 macros, 1 semantic model
+[0m16:41:25.805198 [info ] [MainThread]: 
+[0m16:41:25.805198 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m16:41:25.805198 [info ] [MainThread]: 
+[0m16:41:25.805198 [debug] [MainThread]: Acquiring new bigquery connection 'master'
+[0m16:41:25.805198 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_gen-lang-client-0634138993'
+[0m16:41:25.805198 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:41:27.339312 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_gen-lang-client-0634138993_cymbal_pets_analytics'
+[0m16:41:27.340312 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:41:28.319895 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'd5d5922c-cffa-44bb-9570-8935c0c927a7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF0108ED20>]}
+[0m16:41:28.319895 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:41:28.319895 [debug] [Thread-1 (]: Began running node model.cymbal_pets_dbt.metricflow_time_spine
+[0m16:41:28.319895 [debug] [Thread-2 (]: Began running node model.cymbal_pets_dbt.stg_orders
+[0m16:41:28.319895 [info ] [Thread-1 (]: 1 of 15 START sql table model cymbal_pets_analytics.metricflow_time_spine ...... [RUN]
+[0m16:41:28.334943 [debug] [Thread-1 (]: Acquiring new bigquery connection 'model.cymbal_pets_dbt.metricflow_time_spine'
+[0m16:41:28.319895 [info ] [Thread-2 (]: 2 of 15 START sql view model cymbal_pets_analytics.stg_orders .................. [RUN]
+[0m16:41:28.334943 [debug] [Thread-1 (]: Began compiling node model.cymbal_pets_dbt.metricflow_time_spine
+[0m16:41:28.334943 [debug] [Thread-2 (]: Acquiring new bigquery connection 'model.cymbal_pets_dbt.stg_orders'
+[0m16:41:28.334943 [debug] [Thread-1 (]: Writing injected SQL for node "model.cymbal_pets_dbt.metricflow_time_spine"
+[0m16:41:28.334943 [debug] [Thread-2 (]: Began compiling node model.cymbal_pets_dbt.stg_orders
+[0m16:41:28.334943 [debug] [Thread-2 (]: Writing injected SQL for node "model.cymbal_pets_dbt.stg_orders"
+[0m16:41:28.334943 [debug] [Thread-2 (]: Began executing node model.cymbal_pets_dbt.stg_orders
+[0m16:41:28.350580 [debug] [Thread-1 (]: Began executing node model.cymbal_pets_dbt.metricflow_time_spine
+[0m16:41:28.356822 [debug] [Thread-2 (]: Writing runtime sql for node "model.cymbal_pets_dbt.stg_orders"
+[0m16:41:28.373681 [debug] [Thread-1 (]: Writing runtime sql for node "model.cymbal_pets_dbt.metricflow_time_spine"
+[0m16:41:28.373681 [debug] [Thread-1 (]: On model.cymbal_pets_dbt.metricflow_time_spine: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "model.cymbal_pets_dbt.metricflow_time_spine"} */
+
+  
+    
+
+    create or replace table `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`metricflow_time_spine`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      
+
+SELECT
+  date_day
+FROM UNNEST(
+  GENERATE_DATE_ARRAY(DATE '2023-01-01', DATE '2026-12-31', INTERVAL 1 DAY)
+) AS date_day
+    );
+  
+[0m16:41:28.373681 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m16:41:28.373681 [debug] [Thread-2 (]: On model.cymbal_pets_dbt.stg_orders: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "model.cymbal_pets_dbt.stg_orders"} */
+
+
+  create or replace view `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`stg_orders`
+  OPTIONS()
+  as 
+
+-- Staging view for orders: strict column pruning, promo_code trimming, channel classification
+SELECT
+  order_id,
+  customer_id,
+  order_date,
+  DATE_TRUNC(order_date, MONTH) AS order_month,
+  order_type,
+  CASE
+    WHEN order_type = 'B2B-Wholesale' THEN 'B2B'
+    ELSE 'B2C'
+  END AS business_channel,
+  payment_method,
+  NULLIF(TRIM(promo_code), '') AS promo_code,
+  CASE
+    WHEN NULLIF(TRIM(promo_code), '') IS NOT NULL THEN TRUE
+    ELSE FALSE
+  END AS is_promo_order,
+  store_id,
+  shipping_address_city
+FROM `gen-lang-client-0634138993`.`cymbal_pets`.`orders`
+WHERE order_date BETWEEN DATE '2023-01-01' AND DATE '2025-02-28';
+
+
+[0m16:41:28.373681 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m16:41:29.239914 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:11183879-a453-40c1-9270-f2b3eed37967&page=queryresults
+[0m16:41:29.271041 [debug] [Thread-2 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:f5b653d5-01b6-4295-a98b-e5215e4467fd&page=queryresults
+[0m16:41:31.411473 [debug] [Thread-1 (]: SQL status: OK in 2.162 seconds
+[0m16:41:31.554752 [debug] [Thread-2 (]: SQL status: OK in 2.275 seconds
+[0m16:41:31.572973 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd5d5922c-cffa-44bb-9570-8935c0c927a7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF2E9BB5C0>]}
+[0m16:41:31.573973 [info ] [Thread-2 (]: 2 of 15 OK created sql view model cymbal_pets_analytics.stg_orders ............. [[32mCREATE VIEW (0 processed)[0m in 3.23s]
+[0m16:41:31.573973 [debug] [Thread-2 (]: Finished running node model.cymbal_pets_dbt.stg_orders
+[0m16:41:31.573973 [debug] [Thread-4 (]: Began running node test.cymbal_pets_dbt.accepted_values_stg_orders_business_channel__B2B__B2C.d051762a28
+[0m16:41:31.574974 [debug] [Thread-3 (]: Began running node test.cymbal_pets_dbt.not_null_stg_orders_business_channel.2cfa0da28d
+[0m16:41:31.574974 [debug] [Thread-2 (]: Began running node test.cymbal_pets_dbt.not_null_stg_orders_order_date.2177a3e8bb
+[0m16:41:31.574974 [info ] [Thread-4 (]: 3 of 15 START test accepted_values_stg_orders_business_channel__B2B__B2C ....... [RUN]
+[0m16:41:31.574974 [info ] [Thread-3 (]: 4 of 15 START test not_null_stg_orders_business_channel ........................ [RUN]
+[0m16:41:31.575973 [debug] [Thread-4 (]: Acquiring new bigquery connection 'test.cymbal_pets_dbt.accepted_values_stg_orders_business_channel__B2B__B2C.d051762a28'
+[0m16:41:31.575973 [info ] [Thread-2 (]: 5 of 15 START test not_null_stg_orders_order_date .............................. [RUN]
+[0m16:41:31.576973 [debug] [Thread-3 (]: Acquiring new bigquery connection 'test.cymbal_pets_dbt.not_null_stg_orders_business_channel.2cfa0da28d'
+[0m16:41:31.576973 [debug] [Thread-4 (]: Began compiling node test.cymbal_pets_dbt.accepted_values_stg_orders_business_channel__B2B__B2C.d051762a28
+[0m16:41:31.576973 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.cymbal_pets_dbt.stg_orders, now test.cymbal_pets_dbt.not_null_stg_orders_order_date.2177a3e8bb)
+[0m16:41:31.576973 [debug] [Thread-3 (]: Began compiling node test.cymbal_pets_dbt.not_null_stg_orders_business_channel.2cfa0da28d
+[0m16:41:31.587976 [debug] [Thread-4 (]: Writing injected SQL for node "test.cymbal_pets_dbt.accepted_values_stg_orders_business_channel__B2B__B2C.d051762a28"
+[0m16:41:31.587976 [debug] [Thread-2 (]: Began compiling node test.cymbal_pets_dbt.not_null_stg_orders_order_date.2177a3e8bb
+[0m16:41:31.593976 [debug] [Thread-3 (]: Writing injected SQL for node "test.cymbal_pets_dbt.not_null_stg_orders_business_channel.2cfa0da28d"
+[0m16:41:31.598054 [debug] [Thread-2 (]: Writing injected SQL for node "test.cymbal_pets_dbt.not_null_stg_orders_order_date.2177a3e8bb"
+[0m16:41:31.598976 [debug] [Thread-3 (]: Began executing node test.cymbal_pets_dbt.not_null_stg_orders_business_channel.2cfa0da28d
+[0m16:41:31.598976 [debug] [Thread-3 (]: Writing runtime sql for node "test.cymbal_pets_dbt.not_null_stg_orders_business_channel.2cfa0da28d"
+[0m16:41:31.598976 [debug] [Thread-2 (]: Began executing node test.cymbal_pets_dbt.not_null_stg_orders_order_date.2177a3e8bb
+[0m16:41:31.598976 [debug] [Thread-2 (]: Writing runtime sql for node "test.cymbal_pets_dbt.not_null_stg_orders_order_date.2177a3e8bb"
+[0m16:41:31.598976 [debug] [Thread-4 (]: Began executing node test.cymbal_pets_dbt.accepted_values_stg_orders_business_channel__B2B__B2C.d051762a28
+[0m16:41:31.598976 [debug] [Thread-4 (]: Writing runtime sql for node "test.cymbal_pets_dbt.accepted_values_stg_orders_business_channel__B2B__B2C.d051762a28"
+[0m16:41:31.598976 [debug] [Thread-3 (]: On test.cymbal_pets_dbt.not_null_stg_orders_business_channel.2cfa0da28d: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "test.cymbal_pets_dbt.not_null_stg_orders_business_channel.2cfa0da28d"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select business_channel
+from `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`stg_orders`
+where business_channel is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:41:31.598976 [debug] [Thread-2 (]: On test.cymbal_pets_dbt.not_null_stg_orders_order_date.2177a3e8bb: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "test.cymbal_pets_dbt.not_null_stg_orders_order_date.2177a3e8bb"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select order_date
+from `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`stg_orders`
+where order_date is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:41:31.598976 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m16:41:31.598976 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:41:31.598976 [debug] [Thread-4 (]: On test.cymbal_pets_dbt.accepted_values_stg_orders_business_channel__B2B__B2C.d051762a28: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "test.cymbal_pets_dbt.accepted_values_stg_orders_business_channel__B2B__B2C.d051762a28"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        business_channel as value_field,
+        count(*) as n_records
+
+    from `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`stg_orders`
+    group by business_channel
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'B2B','B2C'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:41:31.598976 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m16:41:31.850860 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd5d5922c-cffa-44bb-9570-8935c0c927a7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF3021FA10>]}
+[0m16:41:31.850860 [info ] [Thread-1 (]: 1 of 15 OK created sql table model cymbal_pets_analytics.metricflow_time_spine . [[32mCREATE TABLE (1.5k rows, 0 processed)[0m in 3.52s]
+[0m16:41:31.850860 [debug] [Thread-1 (]: Finished running node model.cymbal_pets_dbt.metricflow_time_spine
+[0m16:41:31.850860 [debug] [Thread-1 (]: Began running node test.cymbal_pets_dbt.not_null_stg_orders_order_id.81cfe2fe64
+[0m16:41:31.850860 [info ] [Thread-1 (]: 6 of 15 START test not_null_stg_orders_order_id ................................ [RUN]
+[0m16:41:31.850860 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.cymbal_pets_dbt.metricflow_time_spine, now test.cymbal_pets_dbt.not_null_stg_orders_order_id.81cfe2fe64)
+[0m16:41:31.850860 [debug] [Thread-1 (]: Began compiling node test.cymbal_pets_dbt.not_null_stg_orders_order_id.81cfe2fe64
+[0m16:41:31.850860 [debug] [Thread-1 (]: Writing injected SQL for node "test.cymbal_pets_dbt.not_null_stg_orders_order_id.81cfe2fe64"
+[0m16:41:31.850860 [debug] [Thread-1 (]: Began executing node test.cymbal_pets_dbt.not_null_stg_orders_order_id.81cfe2fe64
+[0m16:41:31.850860 [debug] [Thread-1 (]: Writing runtime sql for node "test.cymbal_pets_dbt.not_null_stg_orders_order_id.81cfe2fe64"
+[0m16:41:31.850860 [debug] [Thread-1 (]: On test.cymbal_pets_dbt.not_null_stg_orders_order_id.81cfe2fe64: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "test.cymbal_pets_dbt.not_null_stg_orders_order_id.81cfe2fe64"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select order_id
+from `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`stg_orders`
+where order_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:41:31.850860 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:41:32.558532 [debug] [Thread-4 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:a9d41ca7-d63c-47b1-ab69-1f721134aa8e&page=queryresults
+[0m16:41:32.583441 [debug] [Thread-2 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:172c305d-a706-4af9-a5be-5f78ae6f7b01&page=queryresults
+[0m16:41:32.765486 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:354aca35-2a27-4273-8039-ac4fd6e59481&page=queryresults
+[0m16:41:32.914268 [debug] [Thread-4 (]: SQL status: OK in 0.355 seconds
+[0m16:41:32.949393 [debug] [Thread-2 (]: SQL status: OK in 0.361 seconds
+[0m16:41:33.191737 [debug] [Thread-1 (]: SQL status: OK in 0.424 seconds
+[0m16:41:33.253053 [debug] [Thread-3 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:0c50a355-9c18-460a-9f8b-8f044eb082db&page=queryresults
+[0m16:41:33.662577 [info ] [Thread-4 (]: 3 of 15 PASS accepted_values_stg_orders_business_channel__B2B__B2C ............. [[32mPASS[0m in 2.09s]
+[0m16:41:33.663525 [debug] [Thread-4 (]: Finished running node test.cymbal_pets_dbt.accepted_values_stg_orders_business_channel__B2B__B2C.d051762a28
+[0m16:41:33.663525 [debug] [Thread-4 (]: Began running node test.cymbal_pets_dbt.unique_stg_orders_order_id.e3b841c71a
+[0m16:41:33.664529 [info ] [Thread-4 (]: 7 of 15 START test unique_stg_orders_order_id .................................. [RUN]
+[0m16:41:33.664529 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.cymbal_pets_dbt.accepted_values_stg_orders_business_channel__B2B__B2C.d051762a28, now test.cymbal_pets_dbt.unique_stg_orders_order_id.e3b841c71a)
+[0m16:41:33.664529 [debug] [Thread-4 (]: Began compiling node test.cymbal_pets_dbt.unique_stg_orders_order_id.e3b841c71a
+[0m16:41:33.674535 [debug] [Thread-4 (]: Writing injected SQL for node "test.cymbal_pets_dbt.unique_stg_orders_order_id.e3b841c71a"
+[0m16:41:33.676528 [debug] [Thread-4 (]: Began executing node test.cymbal_pets_dbt.unique_stg_orders_order_id.e3b841c71a
+[0m16:41:33.680538 [debug] [Thread-4 (]: Writing runtime sql for node "test.cymbal_pets_dbt.unique_stg_orders_order_id.e3b841c71a"
+[0m16:41:33.678539 [info ] [Thread-2 (]: 5 of 15 PASS not_null_stg_orders_order_date .................................... [[32mPASS[0m in 2.10s]
+[0m16:41:33.680538 [debug] [Thread-2 (]: Finished running node test.cymbal_pets_dbt.not_null_stg_orders_order_date.2177a3e8bb
+[0m16:41:33.681538 [debug] [Thread-4 (]: On test.cymbal_pets_dbt.unique_stg_orders_order_id.e3b841c71a: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "test.cymbal_pets_dbt.unique_stg_orders_order_id.e3b841c71a"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with dbt_test__target as (
+
+  select order_id as unique_field
+  from `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`stg_orders`
+  where order_id is not null
+
+)
+
+select
+    unique_field,
+    count(*) as n_records
+
+from dbt_test__target
+group by unique_field
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:41:33.682530 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:41:33.955784 [info ] [Thread-1 (]: 6 of 15 PASS not_null_stg_orders_order_id ...................................... [[32mPASS[0m in 2.10s]
+[0m16:41:33.955784 [debug] [Thread-1 (]: Finished running node test.cymbal_pets_dbt.not_null_stg_orders_order_id.81cfe2fe64
+[0m16:41:34.112058 [debug] [Thread-3 (]: SQL status: OK in 0.858 seconds
+[0m16:41:34.839612 [info ] [Thread-3 (]: 4 of 15 PASS not_null_stg_orders_business_channel .............................. [[32mPASS[0m in 3.26s]
+[0m16:41:34.840621 [debug] [Thread-3 (]: Finished running node test.cymbal_pets_dbt.not_null_stg_orders_business_channel.2cfa0da28d
+[0m16:41:34.886635 [debug] [Thread-4 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:08418cb4-d99e-4e2a-817d-541e08984368&page=queryresults
+[0m16:41:35.210635 [debug] [Thread-4 (]: SQL status: OK in 0.325 seconds
+[0m16:41:35.971029 [info ] [Thread-4 (]: 7 of 15 PASS unique_stg_orders_order_id ........................................ [[32mPASS[0m in 2.31s]
+[0m16:41:35.971029 [debug] [Thread-4 (]: Finished running node test.cymbal_pets_dbt.unique_stg_orders_order_id.e3b841c71a
+[0m16:41:35.972029 [debug] [Thread-2 (]: Began running node model.cymbal_pets_dbt.fct_customer_orders
+[0m16:41:35.972029 [info ] [Thread-2 (]: 8 of 15 START sql table model cymbal_pets_analytics.fct_customer_orders ........ [RUN]
+[0m16:41:35.972029 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.cymbal_pets_dbt.not_null_stg_orders_order_date.2177a3e8bb, now model.cymbal_pets_dbt.fct_customer_orders)
+[0m16:41:35.973029 [debug] [Thread-2 (]: Began compiling node model.cymbal_pets_dbt.fct_customer_orders
+[0m16:41:35.974037 [debug] [Thread-2 (]: Writing injected SQL for node "model.cymbal_pets_dbt.fct_customer_orders"
+[0m16:41:35.975203 [debug] [Thread-2 (]: Began executing node model.cymbal_pets_dbt.fct_customer_orders
+[0m16:41:35.984209 [debug] [Thread-2 (]: Writing runtime sql for node "model.cymbal_pets_dbt.fct_customer_orders"
+[0m16:41:35.985210 [debug] [Thread-2 (]: On model.cymbal_pets_dbt.fct_customer_orders: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "model.cymbal_pets_dbt.fct_customer_orders"} */
+
+  
+    
+
+    create or replace table `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`fct_customer_orders`
+      
+    partition by order_date
+    cluster by business_channel, order_type, promo_code
+
+    
+    OPTIONS()
+    as (
+      
+
+WITH orders_base AS (
+  SELECT
+    order_id,
+    customer_id,
+    order_date,
+    order_month,
+    order_type,
+    business_channel,
+    payment_method,
+    promo_code,
+    is_promo_order,
+    store_id,
+    shipping_address_city
+  FROM `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`stg_orders`
+),
+
+cloudsql_products AS (
+  SELECT
+    product_id,
+    list_price,
+    unit_cost
+  FROM EXTERNAL_QUERY(
+    'gen-lang-client-0634138993.us.cymbal-pets-cloudsql',
+    'SELECT product_id, price::float8 AS list_price, cost::float8 AS unit_cost FROM products'
+  )
+),
+
+order_items_agg AS (
+  SELECT
+    oi.order_id,
+    COUNT(*) AS line_item_count,
+    SUM(oi.quantity) AS total_units,
+    ROUND(SUM(oi.price), 2) AS order_net_revenue,
+    ROUND(SUM(COALESCE(p.list_price, 0.0) * oi.quantity), 2) AS order_gross_list_revenue,
+    ROUND(SUM(COALESCE(p.unit_cost, 0.0) * oi.quantity), 2) AS order_cogs
+  FROM `gen-lang-client-0634138993`.`cymbal_pets`.`order_items` AS oi
+  LEFT JOIN cloudsql_products AS p
+    ON oi.product_id = p.product_id
+  GROUP BY oi.order_id
+),
+
+cloudsql_customers AS (
+  SELECT
+    customer_id,
+    customer_type,
+    loyalty_member,
+    signup_date
+  FROM EXTERNAL_QUERY(
+    'gen-lang-client-0634138993.us.cymbal-pets-cloudsql',
+    'SELECT customer_id, customer_type, loyalty_member, signup_date FROM customers'
+  )
+)
+
+SELECT
+  o.order_id,
+  o.customer_id,
+  o.order_date,
+  o.order_month,
+  o.order_type,
+  o.business_channel,
+  COALESCE(c.customer_type, 'Guest') AS customer_segment,
+  COALESCE(c.loyalty_member, FALSE) AS is_loyalty_member,
+  c.signup_date AS customer_signup_date,
+  o.payment_method,
+  o.promo_code,
+  o.is_promo_order,
+  o.store_id,
+  o.shipping_address_city,
+  COALESCE(ia.line_item_count, 0) AS line_item_count,
+  COALESCE(ia.total_units, 0) AS total_units,
+  COALESCE(ia.order_net_revenue, 0.0) AS order_net_revenue,
+  COALESCE(ia.order_gross_list_revenue, 0.0) AS order_gross_list_revenue,
+  COALESCE(ia.order_cogs, 0.0) AS order_cogs,
+  ROUND(COALESCE(ia.order_net_revenue, 0.0) - COALESCE(ia.order_cogs, 0.0), 2) AS gross_margin,
+  ROUND(
+    COALESCE(ia.order_gross_list_revenue, 0.0) - COALESCE(ia.order_net_revenue, 0.0),
+    2
+  ) AS implied_discount_amount
+FROM orders_base AS o
+LEFT JOIN order_items_agg AS ia
+  ON o.order_id = ia.order_id
+LEFT JOIN cloudsql_customers AS c
+  ON o.customer_id = c.customer_id
+    );
+  
+[0m16:41:35.986204 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:41:36.964883 [debug] [Thread-2 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:44208323-e5fb-4bd7-8af6-54029e1345af&page=queryresults
+[0m16:41:51.664046 [debug] [Thread-2 (]: SQL status: OK in 14.708 seconds
+[0m16:41:52.075481 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd5d5922c-cffa-44bb-9570-8935c0c927a7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF31707E90>]}
+[0m16:41:52.075481 [info ] [Thread-2 (]: 8 of 15 OK created sql table model cymbal_pets_analytics.fct_customer_orders ... [[32mCREATE TABLE (2.0m rows, 226.5 MiB processed)[0m in 16.10s]
+[0m16:41:52.076489 [debug] [Thread-2 (]: Finished running node model.cymbal_pets_dbt.fct_customer_orders
+[0m16:41:52.077489 [debug] [Thread-3 (]: Began running node test.cymbal_pets_dbt.accepted_values_fct_customer_orders_business_channel__B2B__B2C.e57cad661a
+[0m16:41:52.078489 [debug] [Thread-4 (]: Began running node test.cymbal_pets_dbt.not_null_fct_customer_orders_business_channel.71cc83ad86
+[0m16:41:52.077489 [info ] [Thread-3 (]: 9 of 15 START test accepted_values_fct_customer_orders_business_channel__B2B__B2C  [RUN]
+[0m16:41:52.079489 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.cymbal_pets_dbt.not_null_stg_orders_business_channel.2cfa0da28d, now test.cymbal_pets_dbt.accepted_values_fct_customer_orders_business_channel__B2B__B2C.e57cad661a)
+[0m16:41:52.079489 [debug] [Thread-3 (]: Began compiling node test.cymbal_pets_dbt.accepted_values_fct_customer_orders_business_channel__B2B__B2C.e57cad661a
+[0m16:41:52.086491 [debug] [Thread-3 (]: Writing injected SQL for node "test.cymbal_pets_dbt.accepted_values_fct_customer_orders_business_channel__B2B__B2C.e57cad661a"
+[0m16:41:52.087491 [debug] [Thread-1 (]: Began running node test.cymbal_pets_dbt.not_null_fct_customer_orders_is_promo_order.d23d144de9
+[0m16:41:52.078489 [info ] [Thread-4 (]: 10 of 15 START test not_null_fct_customer_orders_business_channel .............. [RUN]
+[0m16:41:52.087491 [debug] [Thread-2 (]: Began running node test.cymbal_pets_dbt.not_null_fct_customer_orders_order_date.ddff1051a5
+[0m16:41:52.088484 [info ] [Thread-1 (]: 11 of 15 START test not_null_fct_customer_orders_is_promo_order ................ [RUN]
+[0m16:41:52.088484 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.cymbal_pets_dbt.unique_stg_orders_order_id.e3b841c71a, now test.cymbal_pets_dbt.not_null_fct_customer_orders_business_channel.71cc83ad86)
+[0m16:41:52.089491 [info ] [Thread-2 (]: 12 of 15 START test not_null_fct_customer_orders_order_date .................... [RUN]
+[0m16:41:52.089491 [debug] [Thread-3 (]: Began executing node test.cymbal_pets_dbt.accepted_values_fct_customer_orders_business_channel__B2B__B2C.e57cad661a
+[0m16:41:52.090484 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.cymbal_pets_dbt.not_null_stg_orders_order_id.81cfe2fe64, now test.cymbal_pets_dbt.not_null_fct_customer_orders_is_promo_order.d23d144de9)
+[0m16:41:52.092764 [debug] [Thread-1 (]: Began compiling node test.cymbal_pets_dbt.not_null_fct_customer_orders_is_promo_order.d23d144de9
+[0m16:41:52.090484 [debug] [Thread-4 (]: Began compiling node test.cymbal_pets_dbt.not_null_fct_customer_orders_business_channel.71cc83ad86
+[0m16:41:52.092764 [debug] [Thread-3 (]: Writing runtime sql for node "test.cymbal_pets_dbt.accepted_values_fct_customer_orders_business_channel__B2B__B2C.e57cad661a"
+[0m16:41:52.090484 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.cymbal_pets_dbt.fct_customer_orders, now test.cymbal_pets_dbt.not_null_fct_customer_orders_order_date.ddff1051a5)
+[0m16:41:52.098764 [debug] [Thread-1 (]: Writing injected SQL for node "test.cymbal_pets_dbt.not_null_fct_customer_orders_is_promo_order.d23d144de9"
+[0m16:41:52.107097 [debug] [Thread-4 (]: Writing injected SQL for node "test.cymbal_pets_dbt.not_null_fct_customer_orders_business_channel.71cc83ad86"
+[0m16:41:52.108092 [debug] [Thread-2 (]: Began compiling node test.cymbal_pets_dbt.not_null_fct_customer_orders_order_date.ddff1051a5
+[0m16:41:52.108092 [debug] [Thread-3 (]: On test.cymbal_pets_dbt.accepted_values_fct_customer_orders_business_channel__B2B__B2C.e57cad661a: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "test.cymbal_pets_dbt.accepted_values_fct_customer_orders_business_channel__B2B__B2C.e57cad661a"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        business_channel as value_field,
+        count(*) as n_records
+
+    from `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`fct_customer_orders`
+    group by business_channel
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'B2B','B2C'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:41:52.109092 [debug] [Thread-1 (]: Began executing node test.cymbal_pets_dbt.not_null_fct_customer_orders_is_promo_order.d23d144de9
+[0m16:41:52.118103 [debug] [Thread-2 (]: Writing injected SQL for node "test.cymbal_pets_dbt.not_null_fct_customer_orders_order_date.ddff1051a5"
+[0m16:41:52.118103 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:41:52.120103 [debug] [Thread-1 (]: Writing runtime sql for node "test.cymbal_pets_dbt.not_null_fct_customer_orders_is_promo_order.d23d144de9"
+[0m16:41:52.121105 [debug] [Thread-4 (]: Began executing node test.cymbal_pets_dbt.not_null_fct_customer_orders_business_channel.71cc83ad86
+[0m16:41:52.122103 [debug] [Thread-1 (]: On test.cymbal_pets_dbt.not_null_fct_customer_orders_is_promo_order.d23d144de9: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "test.cymbal_pets_dbt.not_null_fct_customer_orders_is_promo_order.d23d144de9"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select is_promo_order
+from `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`fct_customer_orders`
+where is_promo_order is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:41:52.126103 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:41:52.125104 [debug] [Thread-4 (]: Writing runtime sql for node "test.cymbal_pets_dbt.not_null_fct_customer_orders_business_channel.71cc83ad86"
+[0m16:41:52.123098 [debug] [Thread-2 (]: Began executing node test.cymbal_pets_dbt.not_null_fct_customer_orders_order_date.ddff1051a5
+[0m16:41:52.127103 [debug] [Thread-4 (]: On test.cymbal_pets_dbt.not_null_fct_customer_orders_business_channel.71cc83ad86: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "test.cymbal_pets_dbt.not_null_fct_customer_orders_business_channel.71cc83ad86"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select business_channel
+from `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`fct_customer_orders`
+where business_channel is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:41:52.129104 [debug] [Thread-2 (]: Writing runtime sql for node "test.cymbal_pets_dbt.not_null_fct_customer_orders_order_date.ddff1051a5"
+[0m16:41:52.129104 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:41:52.132739 [debug] [Thread-2 (]: On test.cymbal_pets_dbt.not_null_fct_customer_orders_order_date.ddff1051a5: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "test.cymbal_pets_dbt.not_null_fct_customer_orders_order_date.ddff1051a5"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select order_date
+from `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`fct_customer_orders`
+where order_date is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:41:52.132739 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:41:53.493339 [debug] [Thread-2 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:d4f58e79-3d58-40a0-818e-d0500c284302&page=queryresults
+[0m16:41:53.693632 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:aa81c7b7-ca7d-4792-a406-400bd759cab6&page=queryresults
+[0m16:41:53.725314 [debug] [Thread-4 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:8db44b30-e23c-4e12-a1f0-a6d3bde9d0cb&page=queryresults
+[0m16:41:53.801770 [debug] [Thread-3 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:b8c16272-0616-422a-8529-e71119d7d199&page=queryresults
+[0m16:41:53.883154 [debug] [Thread-2 (]: SQL status: OK in 0.390 seconds
+[0m16:41:54.117080 [debug] [Thread-4 (]: SQL status: OK in 0.396 seconds
+[0m16:41:54.117080 [debug] [Thread-1 (]: SQL status: OK in 0.418 seconds
+[0m16:41:54.196806 [debug] [Thread-3 (]: SQL status: OK in 0.395 seconds
+[0m16:41:54.601191 [info ] [Thread-2 (]: 12 of 15 PASS not_null_fct_customer_orders_order_date .......................... [[32mPASS[0m in 2.51s]
+[0m16:41:54.601191 [debug] [Thread-2 (]: Finished running node test.cymbal_pets_dbt.not_null_fct_customer_orders_order_date.ddff1051a5
+[0m16:41:54.601191 [debug] [Thread-2 (]: Began running node test.cymbal_pets_dbt.not_null_fct_customer_orders_order_id.21e61cdfa4
+[0m16:41:54.601191 [info ] [Thread-2 (]: 13 of 15 START test not_null_fct_customer_orders_order_id ...................... [RUN]
+[0m16:41:54.601191 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.cymbal_pets_dbt.not_null_fct_customer_orders_order_date.ddff1051a5, now test.cymbal_pets_dbt.not_null_fct_customer_orders_order_id.21e61cdfa4)
+[0m16:41:54.601191 [debug] [Thread-2 (]: Began compiling node test.cymbal_pets_dbt.not_null_fct_customer_orders_order_id.21e61cdfa4
+[0m16:41:54.618502 [debug] [Thread-2 (]: Writing injected SQL for node "test.cymbal_pets_dbt.not_null_fct_customer_orders_order_id.21e61cdfa4"
+[0m16:41:54.620507 [debug] [Thread-2 (]: Began executing node test.cymbal_pets_dbt.not_null_fct_customer_orders_order_id.21e61cdfa4
+[0m16:41:54.620507 [debug] [Thread-2 (]: Writing runtime sql for node "test.cymbal_pets_dbt.not_null_fct_customer_orders_order_id.21e61cdfa4"
+[0m16:41:54.620507 [debug] [Thread-2 (]: On test.cymbal_pets_dbt.not_null_fct_customer_orders_order_id.21e61cdfa4: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "test.cymbal_pets_dbt.not_null_fct_customer_orders_order_id.21e61cdfa4"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select order_id
+from `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`fct_customer_orders`
+where order_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:41:54.620507 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:41:54.843363 [info ] [Thread-1 (]: 11 of 15 PASS not_null_fct_customer_orders_is_promo_order ...................... [[32mPASS[0m in 2.75s]
+[0m16:41:54.843363 [debug] [Thread-1 (]: Finished running node test.cymbal_pets_dbt.not_null_fct_customer_orders_is_promo_order.d23d144de9
+[0m16:41:54.844363 [debug] [Thread-1 (]: Began running node test.cymbal_pets_dbt.not_null_fct_customer_orders_order_net_revenue.cc46a1cd46
+[0m16:41:54.844363 [info ] [Thread-1 (]: 14 of 15 START test not_null_fct_customer_orders_order_net_revenue ............. [RUN]
+[0m16:41:54.845363 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.cymbal_pets_dbt.not_null_fct_customer_orders_is_promo_order.d23d144de9, now test.cymbal_pets_dbt.not_null_fct_customer_orders_order_net_revenue.cc46a1cd46)
+[0m16:41:54.845363 [debug] [Thread-1 (]: Began compiling node test.cymbal_pets_dbt.not_null_fct_customer_orders_order_net_revenue.cc46a1cd46
+[0m16:41:54.848873 [debug] [Thread-1 (]: Writing injected SQL for node "test.cymbal_pets_dbt.not_null_fct_customer_orders_order_net_revenue.cc46a1cd46"
+[0m16:41:54.848873 [debug] [Thread-1 (]: Began executing node test.cymbal_pets_dbt.not_null_fct_customer_orders_order_net_revenue.cc46a1cd46
+[0m16:41:54.848873 [debug] [Thread-1 (]: Writing runtime sql for node "test.cymbal_pets_dbt.not_null_fct_customer_orders_order_net_revenue.cc46a1cd46"
+[0m16:41:54.848873 [debug] [Thread-1 (]: On test.cymbal_pets_dbt.not_null_fct_customer_orders_order_net_revenue.cc46a1cd46: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "test.cymbal_pets_dbt.not_null_fct_customer_orders_order_net_revenue.cc46a1cd46"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select order_net_revenue
+from `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`fct_customer_orders`
+where order_net_revenue is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:41:54.848873 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:41:54.882206 [info ] [Thread-4 (]: 10 of 15 PASS not_null_fct_customer_orders_business_channel .................... [[32mPASS[0m in 2.79s]
+[0m16:41:54.882206 [debug] [Thread-4 (]: Finished running node test.cymbal_pets_dbt.not_null_fct_customer_orders_business_channel.71cc83ad86
+[0m16:41:54.882206 [debug] [Thread-4 (]: Began running node test.cymbal_pets_dbt.unique_fct_customer_orders_order_id.a3a2fe21a7
+[0m16:41:54.882206 [info ] [Thread-4 (]: 15 of 15 START test unique_fct_customer_orders_order_id ........................ [RUN]
+[0m16:41:54.882206 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.cymbal_pets_dbt.not_null_fct_customer_orders_business_channel.71cc83ad86, now test.cymbal_pets_dbt.unique_fct_customer_orders_order_id.a3a2fe21a7)
+[0m16:41:54.882206 [debug] [Thread-4 (]: Began compiling node test.cymbal_pets_dbt.unique_fct_customer_orders_order_id.a3a2fe21a7
+[0m16:41:54.882206 [debug] [Thread-4 (]: Writing injected SQL for node "test.cymbal_pets_dbt.unique_fct_customer_orders_order_id.a3a2fe21a7"
+[0m16:41:54.882206 [debug] [Thread-4 (]: Began executing node test.cymbal_pets_dbt.unique_fct_customer_orders_order_id.a3a2fe21a7
+[0m16:41:54.895917 [debug] [Thread-4 (]: Writing runtime sql for node "test.cymbal_pets_dbt.unique_fct_customer_orders_order_id.a3a2fe21a7"
+[0m16:41:54.895917 [debug] [Thread-4 (]: On test.cymbal_pets_dbt.unique_fct_customer_orders_order_id.a3a2fe21a7: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "cymbal_pets_dbt", "target_name": "dev", "node_id": "test.cymbal_pets_dbt.unique_fct_customer_orders_order_id.a3a2fe21a7"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with dbt_test__target as (
+
+  select order_id as unique_field
+  from `gen-lang-client-0634138993`.`cymbal_pets_analytics`.`fct_customer_orders`
+  where order_id is not null
+
+)
+
+select
+    unique_field,
+    count(*) as n_records
+
+from dbt_test__target
+group by unique_field
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:41:54.895917 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:41:54.989660 [info ] [Thread-3 (]: 9 of 15 PASS accepted_values_fct_customer_orders_business_channel__B2B__B2C .... [[32mPASS[0m in 2.91s]
+[0m16:41:54.989660 [debug] [Thread-3 (]: Finished running node test.cymbal_pets_dbt.accepted_values_fct_customer_orders_business_channel__B2B__B2C.e57cad661a
+[0m16:41:56.296724 [debug] [Thread-2 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:cb66b69f-00f7-4f81-938f-40d99d8001d4&page=queryresults
+[0m16:41:56.360447 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:ed9d6270-ed5d-49fb-bf19-bc2d571c782d&page=queryresults
+[0m16:41:56.408045 [debug] [Thread-4 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=gen-lang-client-0634138993&j=bq:US:30763125-ceb5-4aaa-80a3-c87ec54c3f7a&page=queryresults
+[0m16:41:56.674300 [debug] [Thread-2 (]: SQL status: OK in 0.373 seconds
+[0m16:41:56.723171 [debug] [Thread-1 (]: SQL status: OK in 0.358 seconds
+[0m16:41:56.787592 [debug] [Thread-4 (]: SQL status: OK in 0.388 seconds
+[0m16:41:57.418522 [info ] [Thread-2 (]: 13 of 15 PASS not_null_fct_customer_orders_order_id ............................ [[32mPASS[0m in 2.82s]
+[0m16:41:57.419522 [debug] [Thread-2 (]: Finished running node test.cymbal_pets_dbt.not_null_fct_customer_orders_order_id.21e61cdfa4
+[0m16:41:57.443938 [info ] [Thread-1 (]: 14 of 15 PASS not_null_fct_customer_orders_order_net_revenue ................... [[32mPASS[0m in 2.60s]
+[0m16:41:57.443938 [debug] [Thread-1 (]: Finished running node test.cymbal_pets_dbt.not_null_fct_customer_orders_order_net_revenue.cc46a1cd46
+[0m16:41:57.539303 [info ] [Thread-4 (]: 15 of 15 PASS unique_fct_customer_orders_order_id .............................. [[32mPASS[0m in 2.66s]
+[0m16:41:57.539303 [debug] [Thread-4 (]: Finished running node test.cymbal_pets_dbt.unique_fct_customer_orders_order_id.a3a2fe21a7
+[0m16:41:57.539303 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m16:41:57.539303 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:41:57.539303 [debug] [MainThread]: Connection 'list_gen-lang-client-0634138993' was properly closed.
+[0m16:41:57.539303 [debug] [MainThread]: Connection 'list_gen-lang-client-0634138993_cymbal_pets_analytics' was properly closed.
+[0m16:41:57.539303 [debug] [MainThread]: Connection 'test.cymbal_pets_dbt.not_null_fct_customer_orders_order_net_revenue.cc46a1cd46' was properly closed.
+[0m16:41:57.539303 [debug] [MainThread]: Connection 'test.cymbal_pets_dbt.not_null_fct_customer_orders_order_id.21e61cdfa4' was properly closed.
+[0m16:41:57.539303 [debug] [MainThread]: Connection 'test.cymbal_pets_dbt.unique_fct_customer_orders_order_id.a3a2fe21a7' was properly closed.
+[0m16:41:57.539303 [debug] [MainThread]: Connection 'test.cymbal_pets_dbt.accepted_values_fct_customer_orders_business_channel__B2B__B2C.e57cad661a' was properly closed.
+[0m16:41:57.539303 [info ] [MainThread]: 
+[0m16:41:57.539303 [info ] [MainThread]: Finished running 2 table models, 12 data tests, 1 view model in 0 hours 0 minutes and 31.73 seconds (31.73s).
+[0m16:41:57.539303 [debug] [MainThread]: Command end result
+[0m16:41:57.587496 [debug] [MainThread]: Wrote artifact WritableManifest to D:\AWS\devfest\cymbal-challenge-team\dbt_project\target\manifest.json
+[0m16:41:57.587496 [debug] [MainThread]: Wrote artifact SemanticManifest to D:\AWS\devfest\cymbal-challenge-team\dbt_project\target\semantic_manifest.json
+[0m16:41:57.602569 [debug] [MainThread]: Wrote artifact OsiDocument to D:\AWS\devfest\cymbal-challenge-team\dbt_project\target\osi_document.json
+[0m16:41:57.602569 [debug] [MainThread]: Wrote artifact RunExecutionResult to D:\AWS\devfest\cymbal-challenge-team\dbt_project\target\run_results.json
+[0m16:41:57.602569 [info ] [MainThread]: 
+[0m16:41:57.602569 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m16:41:57.602569 [info ] [MainThread]: 
+[0m16:41:57.602569 [info ] [MainThread]: Done. PASS=15 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=15
+[0m16:41:57.602569 [debug] [MainThread]: Command `dbt build` succeeded at 16:41:57.602569 after 33.45 seconds
+[0m16:41:57.602569 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF0557A870>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF0557A120>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF038A1310>]}
+[0m16:41:57.602569 [debug] [MainThread]: Flushing usage events
+[0m16:41:59.788200 [debug] [MainThread]: An error was encountered while trying to flush usage events

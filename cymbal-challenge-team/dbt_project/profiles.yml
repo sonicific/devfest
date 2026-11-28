@@ -1,0 +1,14 @@
+cymbal_pets_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: gen-lang-client-0634138993
+      dataset: cymbal_pets_analytics
+      location: US
+      threads: 4
+      job_execution_timeout_seconds: 300
+      priority: interactive
+      labels:
+        datacloud: antigravity

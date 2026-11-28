@@ -1,0 +1,89 @@
+﻿[0m09:41:10  Running with dbt=1.12.7
+[0m09:41:10  dbt version: 1.12.7
+[0m09:41:10  python version: 3.12.10
+[0m09:41:10  python path: D:\AWS\devfest\.venv\Scripts\python.exe
+[0m09:41:10  os info: Windows-11-10.0.26300-SP0
+[0m09:41:11  Using profiles dir at .
+[0m09:41:11  Using profiles.yml file at .\profiles.yml
+[0m09:41:11  Using dbt_project.yml file at D:\AWS\devfest\cymbal-challenge-team\dbt_project\dbt_project.yml
+[0m09:41:11  adapter type: bigquery
+[0m09:41:11  adapter version: 1.12.4
+[0m09:41:11  Configuration:
+[0m09:41:11    profiles.yml file [[32mOK found and valid[0m]
+[0m09:41:11    dbt_project.yml file [[32mOK found and valid[0m]
+[0m09:41:11  Required dependencies:
+[0m09:41:11   - git [[32mOK found[0m]
+
+[0m09:41:11  Connection:
+[0m09:41:11    method: oauth
+[0m09:41:11    database: gen-lang-client-0634138993
+[0m09:41:11    execution_project: gen-lang-client-0634138993
+[0m09:41:11    schema: cymbal_pets_analytics
+[0m09:41:11    location: US
+[0m09:41:11    priority: interactive
+[0m09:41:11    maximum_bytes_billed: None
+[0m09:41:11    reservation: None
+[0m09:41:11    impersonate_service_account: None
+[0m09:41:11    job_retry_deadline_seconds: None
+[0m09:41:11    job_retries: 1
+[0m09:41:11    job_creation_timeout_seconds: None
+[0m09:41:11    job_execution_timeout_seconds: 300
+[0m09:41:11    job_link_info_level_log: False
+[0m09:41:11    timeout_seconds: 300
+[0m09:41:11    client_id: None
+[0m09:41:11    token_uri: None
+[0m09:41:11    compute_region: None
+[0m09:41:11    dataproc_cluster_name: None
+[0m09:41:11    gcs_bucket: None
+[0m09:41:11    dataproc_batch: None
+[0m09:41:11  Registered adapter: bigquery=1.12.4
+[0m09:41:14    Connection test: [[32mOK connection ok[0m]
+
+[0m09:41:14  [32mAll checks passed![0m
+[0m09:41:18  Running with dbt=1.12.7
+[0m09:41:19  Registered adapter: bigquery=1.12.4
+[0m09:41:19  Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m09:41:20  Performance info: D:\AWS\devfest\cymbal-challenge-team\dbt_project\target\perf_info.json
+[0m09:41:24  Running with dbt=1.12.7
+[0m09:41:25  Registered adapter: bigquery=1.12.4
+[0m09:41:25  Found 3 models, 12 data tests, 2 sources, 11 metrics, 562 macros, 1 semantic model
+[0m09:41:25  
+[0m09:41:25  Concurrency: 4 threads (target='dev')
+[0m09:41:25  
+[0m09:41:28  1 of 15 START sql table model cymbal_pets_analytics.metricflow_time_spine ...... [RUN]
+[0m09:41:28  2 of 15 START sql view model cymbal_pets_analytics.stg_orders .................. [RUN]
+[0m09:41:31  2 of 15 OK created sql view model cymbal_pets_analytics.stg_orders ............. [[32mCREATE VIEW (0 processed)[0m in 3.23s]
+[0m09:41:31  3 of 15 START test accepted_values_stg_orders_business_channel__B2B__B2C ....... [RUN]
+[0m09:41:31  4 of 15 START test not_null_stg_orders_business_channel ........................ [RUN]
+[0m09:41:31  5 of 15 START test not_null_stg_orders_order_date .............................. [RUN]
+[0m09:41:31  1 of 15 OK created sql table model cymbal_pets_analytics.metricflow_time_spine . [[32mCREATE TABLE (1.5k rows, 0 processed)[0m in 3.52s]
+[0m09:41:31  6 of 15 START test not_null_stg_orders_order_id ................................ [RUN]
+[0m09:41:33  3 of 15 PASS accepted_values_stg_orders_business_channel__B2B__B2C ............. [[32mPASS[0m in 2.09s]
+[0m09:41:33  7 of 15 START test unique_stg_orders_order_id .................................. [RUN]
+[0m09:41:33  5 of 15 PASS not_null_stg_orders_order_date .................................... [[32mPASS[0m in 2.10s]
+[0m09:41:33  6 of 15 PASS not_null_stg_orders_order_id ...................................... [[32mPASS[0m in 2.10s]
+[0m09:41:34  4 of 15 PASS not_null_stg_orders_business_channel .............................. [[32mPASS[0m in 3.26s]
+[0m09:41:35  7 of 15 PASS unique_stg_orders_order_id ........................................ [[32mPASS[0m in 2.31s]
+[0m09:41:35  8 of 15 START sql table model cymbal_pets_analytics.fct_customer_orders ........ [RUN]
+[0m09:41:52  8 of 15 OK created sql table model cymbal_pets_analytics.fct_customer_orders ... [[32mCREATE TABLE (2.0m rows, 226.5 MiB processed)[0m in 16.10s]
+[0m09:41:52  9 of 15 START test accepted_values_fct_customer_orders_business_channel__B2B__B2C  [RUN]
+[0m09:41:52  10 of 15 START test not_null_fct_customer_orders_business_channel .............. [RUN]
+[0m09:41:52  11 of 15 START test not_null_fct_customer_orders_is_promo_order ................ [RUN]
+[0m09:41:52  12 of 15 START test not_null_fct_customer_orders_order_date .................... [RUN]
+[0m09:41:54  12 of 15 PASS not_null_fct_customer_orders_order_date .......................... [[32mPASS[0m in 2.51s]
+[0m09:41:54  13 of 15 START test not_null_fct_customer_orders_order_id ...................... [RUN]
+[0m09:41:54  11 of 15 PASS not_null_fct_customer_orders_is_promo_order ...................... [[32mPASS[0m in 2.75s]
+[0m09:41:54  14 of 15 START test not_null_fct_customer_orders_order_net_revenue ............. [RUN]
+[0m09:41:54  10 of 15 PASS not_null_fct_customer_orders_business_channel .................... [[32mPASS[0m in 2.79s]
+[0m09:41:54  15 of 15 START test unique_fct_customer_orders_order_id ........................ [RUN]
+[0m09:41:54  9 of 15 PASS accepted_values_fct_customer_orders_business_channel__B2B__B2C .... [[32mPASS[0m in 2.91s]
+[0m09:41:57  13 of 15 PASS not_null_fct_customer_orders_order_id ............................ [[32mPASS[0m in 2.82s]
+[0m09:41:57  14 of 15 PASS not_null_fct_customer_orders_order_net_revenue ................... [[32mPASS[0m in 2.60s]
+[0m09:41:57  15 of 15 PASS unique_fct_customer_orders_order_id .............................. [[32mPASS[0m in 2.66s]
+[0m09:41:57  
+[0m09:41:57  Finished running 2 table models, 12 data tests, 1 view model in 0 hours 0 minutes and 31.73 seconds (31.73s).
+[0m09:41:57  
+[0m09:41:57  [32mCompleted successfully[0m
+[0m09:41:57  
+[0m09:41:57  Done. PASS=15 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=15
+CI_EXIT_CODE=0
