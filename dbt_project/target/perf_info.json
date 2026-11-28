@@ -1,0 +1,51 @@
+{
+    "path_count": 178,
+    "parsed_path_count": 178,
+    "static_analysis_path_count": 3,
+    "static_analysis_parsed_path_count": 3,
+    "is_partial_parse_enabled": true,
+    "is_static_analysis_enabled": true,
+    "read_files_elapsed": 0.02181509999991249,
+    "load_macros_elapsed": 0.40112279999993916,
+    "parse_project_elapsed": 0.506919200000084,
+    "patch_sources_elapsed": 0.01284029999987979,
+    "process_manifest_elapsed": 0.03133830000024318,
+    "load_all_elapsed": 1.0287197999996351,
+    "projects": [
+        {
+            "project_name": "cymbal_pets_dbt",
+            "elapsed": 0.505372399999942,
+            "parsers": [
+                {
+                    "parser": "model",
+                    "elapsed": 0.15105270000003657,
+                    "parsed_path_count": 3
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 0.3532967000001008,
+                    "parsed_path_count": 4
+                }
+            ],
+            "parsed_path_count": 7
+        },
+        {
+            "project_name": "dbt_bigquery",
+            "elapsed": 0.0006704999996145489,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt",
+            "elapsed": 0.000768699999753153,
+            "parsers": [
+                {
+                    "parser": "doc",
+                    "elapsed": 0.00011549999999260763,
+                    "parsed_path_count": 1
+                }
+            ],
+            "parsed_path_count": 1
+        }
+    ]
+}

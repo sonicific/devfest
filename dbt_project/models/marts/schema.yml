@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Cleaned staging orders from BigQuery cymbal_pets.orders"
+    columns:
+      - name: order_id
+        description: "Primary key for orders"
+        tests:
+          - unique
+          - not_null
+      - name: order_date
+        description: "Order date"
+        tests:
+          - not_null
+      - name: business_channel
+        description: "Normalized business channel (B2B vs B2C)"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['B2B', 'B2C']
+
+  - name: fct_customer_orders
+    description: "Partitioned & clustered order-level fact mart integrating BigQuery orders/items and Cloud SQL customers/products"
+    columns:
+      - name: order_id
+        description: "Unique order identifier"
+        tests:
+          - unique
+          - not_null
+      - name: order_date
+        description: "Partition key (daily)"
+        tests:
+          - not_null
+      - name: business_channel
+        description: "B2B or B2C channel"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['B2B', 'B2C']
+      - name: order_net_revenue
+        description: "Net revenue for the order after discounts"
+        tests:
+          - not_null
+      - name: is_promo_order
+        description: "Boolean flag indicating whether a promo_code was applied"
+        tests:
+          - not_null

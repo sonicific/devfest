@@ -1,0 +1,13 @@
+﻿=== DRY RUN: sql/01_metrics_check.sql ===
+
+Query successfully validated. Assuming the tables are not modified, running this query will process 198864635 bytes of 
+data.
+
+
+
+=== DRY RUN: sql/04_forecast.sql ===
+
+Query successfully validated. Assuming the tables are not modified, running this query will process upper bound of 
+41370000 bytes of data.
+
+

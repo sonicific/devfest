@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: cymbal_pets
+    database: gen-lang-client-0634138993
+    schema: cymbal_pets
+    description: "Raw transactional tables for Cymbal Pets in BigQuery"
+    tables:
+      - name: orders
+        description: "Order header records"
+      - name: order_items
+        description: "Order line-item records (price is net line total after discounts)"
